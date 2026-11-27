@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peluquería Alba · Reserva tu cita</title>
+<meta name="description" content="Peluquería Alba. Corte, color y peinados. Reserva tu cita online en menos de un minuto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#F6F7FB;
+    --tinta:#1B2340;
+    --acento:#D6336C;
+    --acento-oscuro:#B02255;
+    --suave:#FBE3EA;
+    --linea:#D9DDEA;
+    --blanco:#fff;
+    --radio:14px;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"DM Sans",system-ui,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.6;font-size:17px}
+  h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.1}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  /* Cabecera */
+  header{padding:18px 0}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.3rem;text-decoration:none}
+  .logo span{color:var(--acento)}
+  nav a{margin-left:18px;text-decoration:none;font-weight:500}
+  nav a:hover{color:var(--acento)}
+  @media (max-width:560px){nav a.opc{display:none}}
+
+  /* Portada */
+  .portada{padding:28px 0 56px}
+  .portada .wrap{display:grid;gap:32px;grid-template-columns:1fr;align-items:start}
+  @media (min-width:860px){.portada .wrap{grid-template-columns:1.05fr .95fr;gap:56px}}
+  .portada h1{font-size:clamp(2.4rem,7vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+  .portada p.lead{margin-top:18px;font-size:1.15rem;max-width:34ch}
+  .datos{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+  .datos span{background:var(--suave);padding:8px 14px;border-radius:999px;font-weight:500;font-size:.95rem}
+
+  /* Formulario de cita */
+  .cita{background:var(--blanco);border:2px solid var(--tinta);border-radius:var(--radio);padding:24px;box-shadow:8px 8px 0 var(--acento)}
+  .cita h2{font-size:1.6rem;margin-bottom:4px}
+  .cita .sub{color:#4a5273;margin-bottom:18px;font-size:.95rem}
+  label,.etq{display:block;font-weight:700;font-size:.95rem;margin:14px 0 6px}
+  select,input[type=date],input[type=text],input[type=tel]{width:100%;padding:12px;border:1.5px solid var(--linea);border-radius:10px;font:inherit;background:var(--papel);color:var(--tinta)}
+  .horas{display:flex;flex-wrap:wrap;gap:8px}
+  .horas input{position:absolute;opacity:0}
+  .horas label{margin:0;padding:9px 14px;border:1.5px solid var(--linea);border-radius:10px;cursor:pointer;font-weight:500;background:var(--papel)}
+  .horas input:checked + label{background:var(--tinta);color:var(--blanco);border-color:var(--tinta)}
+  .horas input:focus-visible + label{outline:3px solid var(--acento);outline-offset:2px}
+  .aviso{margin-top:10px;font-size:.9rem;color:var(--acento-oscuro);min-height:1.3em}
+  .boton{display:block;width:100%;margin-top:18px;padding:15px;border:0;border-radius:12px;background:var(--acento);color:var(--blanco);font:700 1.05rem "DM Sans",sans-serif;cursor:pointer;transition:background .15s}
+  .boton:hover{background:var(--acento-oscuro)}
+  .nota{margin-top:10px;font-size:.85rem;color:#4a5273}
+
+  /* Secciones */
+  section.bloque{padding:56px 0;border-top:1px solid var(--linea)}
+  section.bloque h2{font-size:clamp(1.8rem,5vw,2.6rem);margin-bottom:24px}
+  .lista{display:grid;gap:0;max-width:640px}
+  .fila{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px dashed var(--linea)}
+  .fila strong{font-weight:700}
+  .fila small{display:block;color:#4a5273}
+  .precio{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.2rem;white-space:nowrap}
+  .dos{display:grid;gap:32px}
+  @media (min-width:760px){.dos{grid-template-columns:1fr 1fr}}
+  table{border-collapse:collapse;width:100%;max-width:380px}
+  td{padding:8px 0;border-bottom:1px solid var(--linea)}
+  td:last-child{text-align:right;font-weight:500}
+  .cerrado{color:#7a819c}
+  .enlace{display:inline-block;margin-top:14px;font-weight:700;color:var(--acento-oscuro)}
+  footer{padding:28px 0 40px;border-top:1px solid var(--linea);font-size:.9rem;color:#4a5273}
+
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.boton{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Peluquería <span>Alba</span></a>
+    <nav>
+      <a class="opc" href="#servicios">Servicios</a>
+      <a class="opc" href="#horario">Horario</a>
+      <a href="#cita">Pedir cita</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="wrap">
+      <div>
+        <h1>Tu pelo, en buenas manos.</h1>
+        <p class="lead">Corte, color y peinados en el centro de tu ciudad. Elige día y hora y te confirmamos por WhatsApp.</p>
+        <div class="datos">
+          <span>Calle Mayor, 12</span>
+          <span>Lunes a sábado</span>
+          <span>Sin esperas</span>
+        </div>
+      </div>
+
+      <form class="cita" id="cita" novalidate>
+        <h2>Pide tu cita</h2>
+        <p class="sub">Tarda menos de un minuto.</p>
+
+        <label for="servicio">Servicio</label>
+        <select id="servicio" required></select>
+
+        <label for="fecha">Día</label>
+        <input type="date" id="fecha" required>
+
+        <span class="etq" id="etqHoras">Hora</span>
+        <div class="horas" id="horas" role="radiogroup" aria-labelledby="etqHoras"></div>
+
+        <label for="nombre">Tu nombre</label>
+        <input type="text" id="nombre" autocomplete="name" required>
+
+        <label for="tel">Tu teléfono</label>
+        <input type="tel" id="tel" autocomplete="tel" inputmode="tel" required>
+
+        <p class="aviso" id="aviso" role="alert"></p>
+        <button class="boton" type="submit">Enviar cita por WhatsApp</button>
+        <p class="nota">Se abrirá WhatsApp con tu mensaje listo. La cita queda confirmada cuando te respondamos.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="bloque" id="servicios">
+    <div class="wrap">
+      <h2>Servicios y precios</h2>
+      <div class="lista" id="listaServicios"></div>
+    </div>
+  </section>
+
+  <section class="bloque" id="horario">
+    <div class="wrap dos">
+      <div>
+        <h2>Horario</h2>
+        <table>
+          <tr><td>Lunes a viernes</td><td>10:00 – 20:00</td></tr>
+          <tr><td>Sábado</td><td>10:00 – 14:00</td></tr>
+          <tr class="cerrado"><td>Domingo</td><td>Cerrado</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Dónde estamos</h2>
+        <p>Calle Mayor, 12<br>28000 Tu ciudad</p>
+        <p style="margin-top:10px">Teléfono: <a href="tel:+34600000000">600 00 00 00</a></p>
+        <a class="enlace" id="mapa" href="#" target="_blank" rel="noopener">Ver en Google Maps</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="anio"></span> Peluquería Alba. Web de demostración.</div>
+</footer>
+
+<script>
+  /* ============ DATOS DEL NEGOCIO: cambia solo esto ============ */
+  const NEGOCIO = {
+    nombre: "Peluquería Alba",
+    whatsapp: "34600000000",              // país + número, sin + ni espacios
+    direccionMapa: "Calle Mayor 12, Madrid" // para el enlace de Google Maps
+  };
+  const SERVICIOS = [
+    { nombre: "Corte mujer",   detalle: "Lavado, corte y peinado", precio: 25 },
+    { nombre: "Corte hombre",  detalle: "Corte y arreglo de barba", precio: 14 },
+    { nombre: "Color",         detalle: "Tinte completo",           precio: 40 },
+    { nombre: "Mechas",        detalle: "Mechas y peinado",         precio: 55 },
+    { nombre: "Peinado",       detalle: "Para eventos",             precio: 30 },
+    { nombre: "Corte niños",   detalle: "Hasta 12 años",            precio: 10 }
+  ];
+  /* Horas de cita: de lunes a viernes y sábado */
+  const HORAS_SEMANA = ["10:00","11:00","12:00","13:00","16:00","17:00","18:00","19:00"];
+  const HORAS_SABADO = ["10:00","11:00","12:00","13:00"];
+  /* =============================================================== */
+
+  const $ = id => document.getElementById(id);
+  const selServ = $("servicio"), fecha = $("fecha"), horas = $("horas"), aviso = $("aviso");
+
+  // Servicios: desplegable y lista de precios
+  SERVICIOS.forEach(s => {
+    selServ.add(new Option(`${s.nombre} (${s.precio} €)`, s.nombre));
+    $("listaServicios").insertAdjacentHTML("beforeend",
+      `<div class="fila"><div><strong>${s.nombre}</strong><small>${s.detalle}</small></div><div class="precio">${s.precio} €</div></div>`);
+  });
+
+  // Fecha mínima: hoy
+  const hoy = new Date();
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  fecha.min = iso(hoy);
+
+  // Horas según el día
+  function pintarHoras(){
+    horas.innerHTML = "";
+    aviso.textContent = "";
+    if(!fecha.value){ horas.innerHTML = '<span style="color:#4a5273">Elige primero un día.</span>'; return; }
+    const dia = new Date(fecha.value + "T12:00:00").getDay(); // 0 = domingo
+    if(dia === 0){ horas.innerHTML = '<span style="color:#4a5273">Los domingos estamos cerrados. Elige otro día.</span>'; return; }
+    const lista = dia === 6 ? HORAS_SABADO : HORAS_SEMANA;
+    lista.forEach((h,i) => {
+      horas.insertAdjacentHTML("beforeend",
+        `<span><input type="radio" name="hora" id="h${i}" value="${h}"><label for="h${i}">${h}</label></span>`);
+    });
+  }
+  fecha.addEventListener("change", pintarHoras);
+  pintarHoras();
+
+  // Enviar por WhatsApp
+  $("cita").addEventListener("submit", e => {
+    e.preventDefault();
+    const hora = document.querySelector('input[name="hora"]:checked');
+    const nombre = $("nombre").value.trim(), tel = $("tel").value.trim();
+    if(!fecha.value) return aviso.textContent = "Elige un día.";
+    if(!hora) return aviso.textContent = "Elige una hora.";
+    if(!nombre) return aviso.textContent = "Escribe tu nombre.";
+    if(tel.replace(/\D/g,"").length < 9) return aviso.textContent = "Escribe un teléfono válido de 9 cifras.";
+    aviso.textContent = "";
+    const [a,m,d] = fecha.value.split("-");
+    const texto = `Hola, soy ${nombre}. Quiero pedir cita en ${NEGOCIO.nombre}:\n` +
+      `• Servicio: ${selServ.value}\n• Día: ${d}/${m}/${a}\n• Hora: ${hora.value}\n• Teléfono: ${tel}`;
+    window.open(`https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+  });
+
+  $("mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(NEGOCIO.direccionMapa);
+  $("anio").textContent = hoy.getFullYear();
+</script>
+</body>
+</html>
