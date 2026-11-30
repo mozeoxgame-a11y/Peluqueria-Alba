@@ -8,7 +8,6 @@
   <meta name="theme-color" content="#F6F7FB">
   <meta name="application-name" content="Peluquería Alba">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Peluquería Alba">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
@@ -33,10 +32,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap"
-    rel="stylesheet"
-  >
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -87,7 +83,6 @@
       padding: 0 20px;
     }
 
-    /* Cabecera */
     header {
       padding: 18px 0;
     }
@@ -100,7 +95,7 @@
     }
 
     .logo {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 10px;
       font-family: "Bricolage Grotesque", sans-serif;
@@ -116,7 +111,7 @@
       border-radius: 10px;
     }
 
-    .logo span span {
+    .logo span {
       color: var(--acento);
     }
 
@@ -130,22 +125,6 @@
       color: var(--acento);
     }
 
-    @media (max-width: 560px) {
-      nav a.opc {
-        display: none;
-      }
-
-      .logo {
-        font-size: 1.1rem;
-      }
-
-      .logo img {
-        width: 38px;
-        height: 38px;
-      }
-    }
-
-    /* Portada */
     .portada {
       padding: 28px 0 56px;
     }
@@ -155,13 +134,6 @@
       gap: 32px;
       grid-template-columns: 1fr;
       align-items: start;
-    }
-
-    @media (min-width: 860px) {
-      .portada .wrap {
-        grid-template-columns: 1.05fr .95fr;
-        gap: 56px;
-      }
     }
 
     .portada h1 {
@@ -191,7 +163,6 @@
       font-size: .95rem;
     }
 
-    /* Formulario de cita */
     .cita {
       background: var(--blanco);
       border: 2px solid var(--tinta);
@@ -259,11 +230,6 @@
       border-color: var(--tinta);
     }
 
-    .horas input:focus-visible + label {
-      outline: 3px solid var(--acento);
-      outline-offset: 2px;
-    }
-
     .aviso {
       margin-top: 10px;
       font-size: .9rem;
@@ -282,7 +248,6 @@
       color: var(--blanco);
       font: 700 1.05rem "DM Sans", sans-serif;
       cursor: pointer;
-      transition: background .15s;
     }
 
     .boton:hover {
@@ -295,7 +260,6 @@
       color: #4a5273;
     }
 
-    /* Secciones */
     section.bloque {
       padding: 56px 0;
       border-top: 1px solid var(--linea);
@@ -308,7 +272,6 @@
 
     .lista {
       display: grid;
-      gap: 0;
       max-width: 640px;
     }
 
@@ -318,10 +281,6 @@
       gap: 16px;
       padding: 16px 0;
       border-bottom: 1px dashed var(--linea);
-    }
-
-    .fila strong {
-      font-weight: 700;
     }
 
     .fila small {
@@ -341,12 +300,6 @@
       gap: 32px;
     }
 
-    @media (min-width: 760px) {
-      .dos {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
     table {
       border-collapse: collapse;
       width: 100%;
@@ -360,7 +313,6 @@
 
     td:last-child {
       text-align: right;
-      font-weight: 500;
     }
 
     .cerrado {
@@ -381,13 +333,31 @@
       color: #4a5273;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
+    @media (min-width: 860px) {
+      .portada .wrap {
+        grid-template-columns: 1.05fr .95fr;
+        gap: 56px;
+      }
+    }
+
+    @media (min-width: 760px) {
+      .dos {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      nav a.opc {
+        display: none;
       }
 
-      .boton {
-        transition: none;
+      .logo {
+        font-size: 1.1rem;
+      }
+
+      .logo img {
+        width: 38px;
+        height: 38px;
       }
     }
   </style>
@@ -399,9 +369,9 @@
       <a class="logo" href="#" aria-label="Peluquería Alba, inicio">
         <img
           src="https://raw.githubusercontent.com/mozeoxgame-a11y/Peluqueria-Alba/683dcade2892da73bea5a273df3a2ba1ab63bbea/file_00000000f27081f4a98dc634406e55db.png"
-          alt=""
+          alt="Logo Peluquería Alba"
         >
-        <span>Peluquería <span>Alba</span></span>
+        <div>Peluquería <span>Alba</span></div>
       </a>
 
       <nav aria-label="Navegación principal">
@@ -418,9 +388,10 @@
         <div>
           <h1>Tu pelo, en buenas manos.</h1>
           <p class="lead">
-            Corte, color y peinados en el centro de tu ciudad. Elige día y hora
-            y te confirmamos por WhatsApp.
+            Corte, color y peinados en el centro de tu ciudad.
+            Elige día y hora y te confirmamos por WhatsApp.
           </p>
+
           <div class="datos">
             <span>Calle Mayor, 12</span>
             <span>Lunes a sábado</span>
@@ -449,9 +420,10 @@
 
           <p class="aviso" id="aviso" role="alert"></p>
           <button class="boton" type="submit">Enviar cita por WhatsApp</button>
+
           <p class="nota">
-            Se abrirá WhatsApp con tu mensaje listo. La cita queda confirmada
-            cuando te respondamos.
+            Se abrirá WhatsApp con tu mensaje listo.
+            La cita queda confirmada cuando te respondamos.
           </p>
         </form>
       </div>
@@ -469,11 +441,9 @@
         <div>
           <h2>Horario</h2>
           <table>
-            <tbody>
-              <tr><td>Lunes a viernes</td><td>10:00 – 20:00</td></tr>
-              <tr><td>Sábado</td><td>10:00 – 14:00</td></tr>
-              <tr class="cerrado"><td>Domingo</td><td>Cerrado</td></tr>
-            </tbody>
+            <tr><td>Lunes a viernes</td><td>10:00 – 20:00</td></tr>
+            <tr><td>Sábado</td><td>10:00 – 14:00</td></tr>
+            <tr class="cerrado"><td>Domingo</td><td>Cerrado</td></tr>
           </table>
         </div>
 
@@ -483,7 +453,7 @@
           <p style="margin-top:10px">
             Teléfono: <a href="tel:+34600000000">600 00 00 00</a>
           </p>
-          <a class="enlace" id="mapa" href="#" target="_blank" rel="noopener noreferrer">
+          <a class="enlace" id="mapa" href="#" target="_blank" rel="noopener">
             Ver en Google Maps
           </a>
         </div>
@@ -498,7 +468,6 @@
   </footer>
 
   <script>
-    /* Datos del negocio: cambia estos valores por los reales. */
     const NEGOCIO = {
       nombre: "Peluquería Alba",
       whatsapp: "34600000000",
@@ -546,10 +515,8 @@
     });
 
     const hoy = new Date();
-
-    const iso = fecha => {
-      return `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, "0")}-${String(fecha.getDate()).padStart(2, "0")}`;
-    };
+    const iso = fecha =>
+      `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, "0")}-${String(fecha.getDate()).padStart(2, "0")}`;
 
     fecha.min = iso(hoy);
 
@@ -562,10 +529,11 @@
         return;
       }
 
-      const dia = new Date(`${fecha.value}T12:00:00`).getDay();
+      const dia = new Date(fecha.value + "T12:00:00").getDay();
 
       if (dia === 0) {
-        horas.innerHTML = '<span style="color:#4a5273">Los domingos estamos cerrados. Elige otro día.</span>';
+        horas.innerHTML =
+          '<span style="color:#4a5273">Los domingos estamos cerrados. Elige otro día.</span>';
         return;
       }
 
@@ -586,7 +554,7 @@
     pintarHoras();
 
     $("cita").addEventListener("submit", evento => {
-      evento.preventDefault();
+      evento.preventEvent();
 
       const hora = document.querySelector('input[name="hora"]:checked');
       const nombre = $("nombre").value.trim();
@@ -611,8 +579,6 @@
         aviso.textContent = "Escribe un teléfono válido de 9 cifras.";
         return;
       }
-
-      aviso.textContent = "";
 
       const [año, mes, dia] = fecha.value.split("-");
       const texto =
